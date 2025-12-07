@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3D Product Configurator - Customize your design with real-time preview">
+    <title>Logfoot | 3D Configurator</title>
+
+    <!-- Inline critical CSS -->
+    <style>
+        :root {
+            --color-primary: #87BBA2;
+            --color-secondary: #55828B;
+            --color-surface: #122231;
+            --color-surface-alt: #162023;
+            --color-text: #f7f5fb;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--color-surface);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            flex-direction: row-reverse;
+        }
+
+        /* Configurator takes 30% width on the left */
+        .configurator {
+            flex: 0 0 30%;
+            max-width: 100%;
+            padding: 20px;
+            background: linear-gradient(145deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+            overflow-y: auto;
+            box-sizing: border-box;
+            height: 100%;
+            z-index: 10;
+        }
+
+        /* Content wrapper takes 70% width on the right */
+        .content-wrapper {
+            flex: 0 0 70%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Google iframe background */
+        #googleFrame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            z-index: 1;
+        }
+
+        /* PlayCanvas iframe on top */
+        #app {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+            z-index: 2;
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .configurator {
+                flex: 0 0 50%;
+                width: 100%;
+            }
+
+            .content-wrapper {
+                flex: 0 0 50%;
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Load non-critical CSS asynchronously -->
+    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Configurator on the left -->
+        <div class="configurator">
+            <div class="section">
+                <h3>Shape</h3>
+                <div class="options">
+                    <button onclick="sendToPlayCanvas('shape', 'rectangular')">Rectangular</button>
+                    <button onclick="sendToPlayCanvas('shape', 'lshape')">L Shape</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Dimensions (meters)</h3>
+                <div class="inputs">
+                    <div>
+                        <label for="length">A (Length)</label>
+                        <input type="number" id="length" placeholder="A (Length)" value="50" min="5" max="50" step="1"
+                            onchange="updateDimensions()">
+                    </div>
+                    <div>
+                        <label for="width">B (Width)</label>
+                        <input type="number" id="width" placeholder="B (Width)" value="50" min="3" max="50" step="1"
+                            onchange="updateDimensions()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Subsurface Condition</h3>
+                <div class="options">
+                    <button onclick="sendToPlayCanvas('subsurface', 'grass')">Grass Plains</button>
+                    <button onclick="sendToPlayCanvas('subsurface', 'concrete')">Concrete</button>
+                </div>
+            </div>
+
+            <!-- <div class="section">
+                <h3>Pattern</h3>
+                <div class="options">
+                    <button onclick="sendToPlayCanvas('pattern', 'pattern1')">Pattern 1</button>
+                    <button onclick="sendToPlayCanvas('pattern', 'pattern2')">Pattern 2</button>
+                </div>
+            </div> -->
+
+            <div class="section">
+                <h3>Wood</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="wood" onchange="sendToPlayCanvas('wood', 'wood1')"> Wood 1</label>
+                    <label><input type="radio" name="wood" onchange="sendToPlayCanvas('wood', 'wood2')"> Wood 2</label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Add Some Assets</h3>
+                <div class="toggle-label">
+                    <span id="toggleLabel">Enable Assets</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="assetToggle" onchange="toggleAssets()" aria-labelledby="toggleLabel"
+                            aria-controls="assetOptions">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="asset-options options" id="assetOptions" aria-hidden="true">
+                    <button onclick="sendToPlayCanvas('asset', 'asset1')">Asset 1</button>
+                    <button onclick="sendToPlayCanvas('asset', 'asset2')">Asset 2</button>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="checkout" onclick="sendToPlayCanvas('action', 'checkout')">Check Out</button>
+                <button class="pdf" onclick="sendToPlayCanvas('action', 'pdf')">PDF</button>
+            </div>
+        </div>
+
+        <!-- Content wrapper on the right -->
+        <div class="content-wrapper">
+            <!-- PlayCanvas iframe on top -->
+            <iframe id="app" src="https://playcanv.as/e/p/84eaa4e2/" title="3D Preview"></iframe>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>

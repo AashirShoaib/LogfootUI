@@ -1,0 +1,255 @@
+/* ---Global--- */
+
+h3 {
+    margin-top: 0;
+    color: var(--color-text);
+}
+
+.options,
+.inputs,
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.section {
+    background: rgba(18, 34, 49, 0.8);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1px solid var(--color-secondary);
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.section:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Animated delays */
+.section:nth-child(n) {
+    animation-delay: calc(0.1s * var(--section-index));
+}
+
+/* ---Buttons--- */
+button,
+.checkout,
+.pdf {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    flex: 1;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: var(--color-surface);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(135, 187, 162, 0.4);
+    color: var(--color-text);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Checkout / PDF buttons */
+.checkout {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #6da98c 100%);
+}
+
+.pdf {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #4a7179 100%);
+}
+
+/* ----Inputs--- */
+input[type="number"] {
+    padding: 10px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 5px;
+    flex: 1;
+}
+
+/* Radio */
+.radio-group label {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+    accent-color: var(--color-primary);
+}
+
+/* -Toggle Switch-- */
+.toggle {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+
+    background-color: #ccc;
+    border-radius: 24px;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+
+    background: white;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--color-primary);
+}
+
+input:checked+.slider::before {
+    transform: translateX(26px);
+}
+
+/* -Asset Option Box- */
+.asset-options.options {
+    background: rgba(18, 34, 49, 0.6);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(135, 187, 162, 0.3);
+    display: none;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .configurator {
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .section {
+        padding: 12px;
+    }
+
+    .options,
+    .inputs,
+    .actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .section {
+        padding: 10px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    button,
+    input[type="number"] {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .radio-group label {
+        font-size: 14px;
+    }
+
+    .checkout,
+    .pdf {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+
+/* Add to the responsive section at the bottom */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    #playcanvas-frame {
+        flex: 0 0 60%;
+        width: 100%;
+    }
+    
+    .configurator {
+        flex: 0 0 40%;
+        width: 100%;
+        padding: 15px;
+        max-height: 40vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+    
+    #playcanvas-frame {
+        flex: 0 0 50%;
+    }
+    
+    .configurator {
+        flex: 0 0 50%;
+        padding: 10px;
+    }
+}
